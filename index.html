@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEP</title>
+    <!-- Incluye el framework de CSS de Tailwind para un estilo rápido y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- 
+        Header (Encabezado)
+        Contiene el logo, la navegación principal y los íconos de usuario.
+    -->
+    <header class="bg-white sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <!-- Logo de la marca -->
+            <a href="Index.html" class="font-bold text-2xl text-gray-900">STEP</a>
+            
+            <!-- Menú de navegación principal (oculto en móviles) -->
+            <nav class="hidden md:flex flex-grow justify-center gap-8 text-sm font-semibold">
+                <a href="hombres.html" class="text-gray-800 hover:text-gray-600 transition-colors">Hombre</a>
+                <a href="mujeres.html" class="text-gray-800 hover:text-gray-600 transition-colors">Mujer</a>
+                <a href="novedades.html" class="text-gray-800 hover:text-gray-600 transition-colors">Novedades</a>
+                <a href="ofertas.html" class="text-gray-800 hover:text-gray-600 transition-colors">Ofertas</a>
+            </nav>
+
+            <!-- Íconos de utilidad -->
+            <div class="flex items-center space-x-4">
+                <button class="text-gray-600 hover:text-gray-800 focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </button>
+                <button class="text-gray-600 hover:text-gray-800 focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                </button>
+                <button class="text-gray-600 hover:text-gray-800 focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.182 1.701.707 1.701H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                </button>
+                <!-- Menú hamburguesa para móviles -->
+                <button class="md:hidden text-gray-600 hover:text-gray-800 focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 
+        Hero Section (Sección Principal)
+        Un banner grande con una imagen de fondo y un texto destacado.
+    -->
+    <main class="container mx-auto px-4 mt-8">
+        <section class="relative w-full h-96 md:h-[500px] rounded-lg overflow-hidden shadow-lg">
+            <img src="https://i.pinimg.com/736x/36/a8/93/36a893b36c11f1f3decd43ebaac52797.jpg" alt="Imagen principal de la campaña de Hoka" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-center items-center text-center p-4">
+                <h1 class="text-white text-3xl md:text-5xl font-bold mb-4">
+                    Correr te lleva a lugares.
+                </h1>
+                <p class="text-white text-base md:text-xl mb-6">
+                    Descubre el calzado que te impulsa a ir más lejos.
+                </p>
+                <a href="#" class="bg-white text-gray-900 font-semibold py-3 px-8 rounded-full shadow-md hover:bg-gray-200 transition-colors">
+                    Comprar ahora
+                </a>
+            </div>
+        </section>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+            </a>
+
+            <button class="t
+
+        <!-- 
+            Cuadrícula de productos destacados
+            Muestra una selección de productos en un diseño de cuadrícula responsivo.
+        -->
+        <section class="mt-16">
+            <h2 class="text-3xl font-bold text-center mb-8">Nuestros favoritos</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Tarjeta de producto 1 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:scale-105 transition-transform duration-300">
+                    <img src="https://i.pinimg.com/736x/ba/29/63/ba29635610235b1e2ff9744b2d38c38f.jpg" alt="Producto 1" class="w-full h-48 object-cover">
+                    <div class="p-4 text-center">
+                        <h3 class="font-semibold text-lg">Nike</h3>
+                        <p class="text-gray-600">$150</p>
+                    </div>
+                </div>
+                <!-- Tarjeta de producto 2 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:scale-105 transition-transform duration-300">
+                    <img src="https://i.pinimg.com/736x/c4/0e/37/c40e37fbf6ea99e81a85eb5589de04ee.jpg" alt="Producto 2" class="w-full h-48 object-cover">
+                    <div class="p-4 text-center">
+                        <h3 class="font-semibold text-lg">Zapatillas de Correr</h3>
+                        <p class="text-gray-600">$140</p>
+                    </div>
+                </div>
+                <!-- Tarjeta de producto 3 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:scale-105 transition-transform duration-300">
+                    <img src="https://i.pinimg.com/736x/74/e0/f6/74e0f61ef49cad8152923984ca2710ba.jpg" alt="Producto 3" class="w-full h-48 object-cover">
+                    <div class="p-4 text-center">
+                        <h3 class="font-semibold text-lg">Sandalias de Trekking</h3>
+                        <p class="text-gray-600">$80</p>
+                    </div>
+                </div>
+                <!-- Tarjeta de producto 4 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:scale-105 transition-transform duration-300">
+                    <img src="https://i.pinimg.com/1200x/c8/5b/27/c85b276179dbc38b84cadec097c80fad.jpg" alt="Producto 4" class="w-full h-48 object-cover">
+                    <div class="p-4 text-center">
+                        <h3 class="font-semibold text-lg">Equipo para Trail</h3>
+                        <p class="text-gray-600">$200</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            Sección de historia o promoción de marca
+            Un bloque de contenido con imagen y texto para contar una historia.
+        -->
+        <section class="mt-16 bg-white rounded-lg shadow-lg overflow-hidden flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2">
+                <img src="https://i.pinimg.com/1200x/0f/23/05/0f2305fc79e8b3d3080cb650c83867f2.jpg" alt="La historia de Hoka" class="w-full h-full object-cover">
+            </div>
+            <div class="md:w-1/2 p-8 md:p-12">
+                <h2 class="text-3xl font-bold mb-4">Más que un calzado.</h2>
+                <p class="text-gray-600 mb-6">
+                    Nuestra pasión por la innovación y el rendimiento nos impulsa a crear productos que transforman la experiencia de correr.
+                </p>
+                <a href="#" class="inline-block bg-gray-900 text-white font-semibold py-3 px-8 rounded-full shadow-md hover:bg-gray-700 transition-colors">
+                    Leer nuestra historia
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 
+        Footer (Pie de página)
+        Contiene enlaces de soporte, sobre la empresa y redes sociales.
+    -->
+    <footer class="bg-gray-900 text-gray-300 mt-16 py-12">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <!-- Columna 1: Ayuda y soporte -->
+            <div>
+                <h4 class="font-bold text-white mb-4">AYUDA Y SOPORTE</h4>
+                <nav class="space-y-2 text-sm">
+                    <a href="#" class="block hover:underline">Preguntas frecuentes</a>
+                    <a href="#" class="block hover:underline">Devoluciones</a>
+                    <a href="#" class="block hover:underline">Envío y entrega</a>
+                </nav>
+            </div>
+
+            <!-- Columna 2: Sobre HOKA -->
+            <div>
+                <h4 class="font-bold text-white mb-4">ACERCA DE NOSOTROS</h4>
+                <nav class="space-y-2 text-sm">
+                    <a href="#" class="block hover:underline">Quiénes somos</a>
+                    <a href="#" class="block hover:underline">Blog</a>
+                    <a href="#" class="block hover:underline">Carreras</a>
+                </nav>
+            </div>
+
+            <!-- Columna 3: Conectar con nosotros -->
+            <div>
+                <h4 class="font-bold text-white mb-4">CONECTAR</h4>
+                <div class="flex space-x-4">
+                    <!-- Placeholder para íconos de redes sociales -->
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.772 1.689 4.981 4.946.103 1.638.077 2.016.077 4.965s.026 3.327-.077 4.965c-.209 3.257-1.729 4.801-4.981 4.946-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.772-1.69-4.981-4.946-.103-1.638-.077-2.016-.077-4.965s-.026-3.327.077-4.965c.209-3.257 1.729-4.801 4.981-4.946 1.266-.058 1.646-.07 4.85-.07zm-1.042 5.568c-.845.05-1.579.167-1.859.39-.28.223-.42.557-.42.923v.975c0 .366.14.706.42.924.28.223 1.014.34 1.859.39 1.13.06 1.94-.06 2.372-.34.433-.28.718-.62.859-.94l.015.016.059.083c.099-.074.195-.145.289-.214.509-.364.757-.75.757-1.066s-.248-.702-.757-1.066c-.094-.07-.19-.14-.289-.214-.059-.083-.015-.016-.015-.016-.14.32-.426.66-.859.94-.432.28-1.242.4-2.372.34zm2.147-1.168c-.05.083-.146.19-.289.294l-.06-.06c-.347-.282-.676-.51-.989-.69-.314-.18-.609-.272-.888-.272s-.574.092-.888.272c-.313.18-.642.408-.989.69l-.06.06c-.143-.104-.239-.211-.289-.294-.473-.787-.714-1.396-.714-1.826s.241-1.039.714-1.826c.05-.083.146-.19.289-.294l.06.06c.347.282.676.51.989.69.314.18.609.272.888.272s.574-.092.888-.272c.313-.18.642-.408.989-.69l.06-.06c.143.104.239.211.289.294.473.787.714 1.396.714 1.826s-.241 1.039-.714 1.826z"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Columna 4: Suscríbete al boletín -->
+            <div>
+                <h4 class="font-bold text-white mb-4">SUSCRÍBETE</h4>
+                <p class="text-sm mb-4">Sé el primero en saber de nuevas colecciones, eventos y ofertas.</p>
+                <div class="flex">
+                    <input type="email" placeholder="Tu correo electrónico" class="w-full p-3 rounded-l-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button class="bg-blue-600 text-white p-3 rounded-r-lg font-semibold hover:bg-blue-500 transition-colors">
+                        Enviar
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 mt-8 text-center text-xs text-gray-500">
+            <p>&copy; 2024 HOKA. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

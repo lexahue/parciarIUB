@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zapatos de Hombre - Tienda Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <style>
+        /* Estilos para el modal */
+#payment-modal {
+    transition: opacity 0.3s ease-in-out;
+}
+
+#payment-modal.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#payment-modal .payment-container {
+    transform: scale(0.95);
+    transition: transform 0.3s ease-in-out;
+}
+
+#payment-modal:not(.hidden) .payment-container {
+    transform: scale(1);
+}
+
+/* Estilos para el formulario de pago (copiados de la respuesta anterior) */
+.payment-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 2rem;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card-display {
+    position: relative;
+    width: 300px; /* Reducido para mejor visualización en el modal */
+    height: 180px;
+    perspective: 1000px;
+    margin-bottom: 2rem;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    position: absolute;
+    backface-visibility: hidden;
+}
+
+.front {
+    background: linear-gradient(45deg, #4b5869, #2c384a);
+    color: #fff;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.back {
+    background: linear-gradient(45deg, #2c384a, #1b242e);
+    transform: rotateY(180deg);
+    padding: 1.5rem 0;
+}
+
+/* Este es el truco para que la tarjeta rote al pasar el mouse por el modal */
+#payment-modal .payment-container:hover .front {
+    transform: rotateY(180deg);
+}
+
+#payment-modal .payment-container:hover .back {
+    transform: rotateY(360deg);
+}
+
+.card-chip {
+    width: 50px;
+    height: 35px;
+    background-color: #d1b854;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+}
+
+.card-logos {
+    text-align: right;
+    height: 30px;
+}
+
+.logo {
+    height: 100%;
+    margin-left: 10px;
+    display: none;
+}
+
+.card-number {
+    font-size: 1.25rem; /* Reducido para el modal */
+    font-family: monospace;
+    letter-spacing: 2px;
+}
+
+.card-holder-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem; /* Reducido para el modal */
+    text-transform: uppercase;
+}
+
+.magnetic-strip {
+    background-color: #000;
+    height: 50px;
+    width: 100%;
+    margin-top: 1.5rem;
+}
+
+.cvv-section {
+    background-color: #f0f0f0;
+    height: 40px;
+    width: 80%;
+    margin-top: 1.5rem;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    color: #000;
+}
+
+/* Formulario */
+.payment-form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 1rem;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.submit-button:hover {
+    background-color: #555;
+}
+    </style>
+
+    <header class="bg-white sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="index.html" class="font-bold text-2xl text-gray-900">STEP</a>
+            
+            <nav class="hidden md:flex flex-grow justify-center gap-8 text-sm font-semibold">
+                <a href="hombres.html" class="text-gray-800 hover:text-gray-600 transition-colors">Hombre</a>
+                <a href="mujeres.html" class="text-gray-800 hover:text-gray-600 transition-colors">Mujer</a>
+                <a href="novedades.html" class="text-gray-800 hover:text-gray-600 transition-colors">Novedades</a>
+                <a href="ofertas.html" class="text-gray-800 hover:text-gray-600 transition-colors">Ofertas</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button class="text-gray-600 hover:text-gray-800 focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </button>
+                
+                <a href="login.html" class="text-gray-600 hover:text-gray-800 focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                </a>
+
+                <div class="relative">
+                    <button id="cart-button" class="text-gray-600 hover:text-gray-800 focus:outline-none relative">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.182 1.701.707 1.701H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                        <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full hidden">0</span>
+                    </button>
+                    <div id="cart-dropdown" class="absolute right-0 mt-2 w-80 bg-white rounded-md shadow-lg z-50 hidden">
+                        <div class="p-4 border-b border-gray-200">
+                            <h3 class="text-lg font-semibold text-gray-900">Tu Carrito</h3>
+                        </div>
+                        <div id="cart-items" class="p-4 max-h-60 overflow-y-auto space-y-4">
+                            </div>
+                        <div class="p-4 flex justify-between items-center border-t border-gray-200">
+                            <span id="cart-total" class="text-gray-900 font-semibold text-lg">Total: 0 €</span>
+                            <button id="checkout-button" class="bg-gray-900 text-white px-4 py-2 rounded-md font-semibold hover:bg-gray-700 transition-colors">Comprar</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="md:hidden text-gray-600 hover:text-gray-800 focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-[280px_1fr] gap-8">
+        <aside class="filters-panel bg-white rounded-lg shadow-sm p-6">
+            <h2 class="text-2xl font-bold mb-4">Filtrar por</h2>
+            <div class="filter-section">
+                <details open>
+                    <summary class="font-semibold cursor-pointer py-2">Precio</summary>
+                    <div class="filter-options flex flex-col gap-2 mt-2">
+                        <label class="text-sm"><input type="checkbox"> Menos de 50€</label>
+                        <label class="text-sm"><input type="checkbox"> 50€ - 100€</label>
+                        <label class="text-sm"><input type="checkbox"> 100€ - 150€</label>
+                        <label class="text-sm"><input type="checkbox"> Más de 150€</label>
+                    </div>
+                </details>
+            </div>
+            <div class="filter-section mt-4">
+                <details open>
+                    <summary class="font-semibold cursor-pointer py-2">Talla</summary>
+                    <div class="filter-options flex flex-col gap-2 mt-2">
+                        <label class="text-sm"><input type="checkbox"> 39</label>
+                        <label class="text-sm"><input type="checkbox"> 40</label>
+                        <label class="text-sm"><input type="checkbox"> 41</label>
+                        <label class="text-sm"><input type="checkbox"> 42</label>
+                        <label class="text-sm"><input type="checkbox"> 43</label>
+                    </div>
+                </details>
+            </div>
+            <div class="filter-section mt-4">
+                <details open>
+                    <summary class="font-semibold cursor-pointer py-2">Color</summary>
+                    <div class="filter-options flex flex-col gap-2 mt-2">
+                        <label class="text-sm"><input type="checkbox"> Negro</label>
+                        <label class="text-sm"><input type="checkbox"> Blanco</label>
+                        <label class="text-sm"><input type="checkbox"> Gris</label>
+                        <label class="text-sm"><input type="checkbox"> Azul</label>
+                        <label class="text-sm"><input type="checkbox"> Rojo</label>
+                    </div>
+                </details>
+            </div>
+        </aside>
+
+        <main class="products-section">
+            <h1 class="text-4xl font-bold mb-6">Zapatos para Hombre</h1>
+            <section class="product-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden flex flex-col">
+                    <div class="product-image-container h-64 overflow-hidden">
+                        <img src="https://i.pinimg.com/736x/74/59/49/7459493bb04d4cd9c4a35faa1a8a9341.jpg" alt="Zapatillas Duramo" class="product-image w-full h-full object-cover">
+                    </div>
+                    <div class="product-info p-4 text-center">
+                        <h3 class="text-lg font-semibold">Duramo SL</h3>
+                        <p class="text-gray-600">70 €</p>
+                    </div>
+                    <button class="buy-button bg-gray-900 text-white w-full py-3 font-semibold hover:bg-gray-700 transition-colors mt-auto" data-info='{"name": "Duramo SL", "price": 70}'>Comprar</button>
+                </div>
+
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden flex flex-col">
+                    <div class="product-image-container h-64 overflow-hidden">
+                        <img src="https://i.pinimg.com/736x/24/91/38/249138b9cbc8fa3167c104d044db50c6.jpg" alt="Zapatillas Adizero Boston" class="product-image w-full h-full object-cover">
+                    </div>
+                    <div class="product-info p-4 text-center">
+                        <h3 class="text-lg font-semibold">Adizero Boston 12</h3>
+                        <p class="text-gray-600">160 €</p>
+                    </div>
+                    <button class="buy-button bg-gray-900 text-white w-full py-3 font-semibold hover:bg-gray-700 transition-colors mt-auto" data-info='{"name": "Adizero Boston 12", "price": 160}'>Comprar</button>
+                </div>
+
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden flex flex-col">
+                    <div class="product-image-container h-64 overflow-hidden">
+                        <img src="https://i.pinimg.com/736x/44/c7/8a/44c78a77a32e73192847c25af01238be.jpg" alt="Zapatillas Supernova 2.0" class="product-image w-full h-full object-cover">
+                    </div>
+                    <div class="product-info p-4 text-center">
+                        <h3 class="text-lg font-semibold">Supernova 2.0</h3>
+                        <p class="text-gray-600">120 €</p>
+                    </div>
+                    <button class="buy-button bg-gray-900 text-white w-full py-3 font-semibold hover:bg-gray-700 transition-colors mt-auto" data-info='{"name": "Supernova 2.0", "price": 120}'>Comprar</button>
+                </div>
+
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden flex flex-col">
+                    <div class="product-image-container h-64 overflow-hidden">
+                        <img src="https://i.pinimg.com/736x/f2/5c/6d/f25c6df3a28b943107e8a127d6f8b436.jpg" alt="Zapatillas Galaxy 6" class="product-image w-full h-full object-cover">
+                    </div>
+                    <div class="product-info p-4 text-center">
+                        <h3 class="text-lg font-semibold">Galaxy 6</h3>
+                        <p class="text-gray-600">60 €</p>
+                    </div>
+                    <button class="buy-button bg-gray-900 text-white w-full py-3 font-semibold hover:bg-gray-700 transition-colors mt-auto" data-info='{"name": "Galaxy 6", "price": 60}'>Comprar</button>
+                </div>
+
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden flex flex-col">
+                    <div class="product-image-container h-64 overflow-hidden">
+                        <img src="https://i.pinimg.com/736x/46/90/51/4690516b0a0a010a3f1359a5b86e3b49.jpg" alt="Zapatillas Pureboost" class="product-image w-full h-full object-cover">
+                    </div>
+                    <div class="product-info p-4 text-center">
+                        <h3 class="text-lg font-semibold">Pureboost</h3>
+                        <p class="text-gray-600">100 €</p>
+                    </div>
+                    <button class="buy-button bg-gray-900 text-white w-full py-3 font-semibold hover:bg-gray-700 transition-colors mt-auto" data-info='{"name": "Pureboost", "price": 100}'>Comprar</button>
+                </div>
+
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden flex flex-col">
+                    <div class="product-image-container h-64 overflow-hidden">
+                        <img src="https://i.pinimg.com/736x/75/e9/4c/75e94c5349e32cdbb59c56182a06aaf8.jpg" alt="Zapatillas Response" class="product-image w-full h-full object-cover">
+                    </div>
+                    <div class="product-info p-4 text-center">
+                        <h3 class="text-lg font-semibold">Response</h3>
+                        <p class="text-gray-600">80 €</p>
+                    </div>
+                    <button class="buy-button bg-gray-900 text-white w-full py-3 font-semibold hover:bg-gray-700 transition-colors mt-auto" data-info='{"name": "Response", "price": 80}'>Comprar</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="payment-modal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 z-50 flex items-center justify-center">
+        <div class="payment-container bg-white p-6 rounded-lg shadow-xl relative max-w-lg w-full">
+            <button id="close-modal-button" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl leading-none">&times;</button>
+            <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Método de Pago</h2>
+            
+            <div class="card-display">
+                <div class="card front">
+                    <div class="card-chip"></div>
+                    <div class="card-logos">
+                        <img src="card-images/visa.png" alt="Visa" class="logo visa-logo">
+                        <img src="card-images/mastercard.png" alt="Mastercard" class="logo mastercard-logo">
+                        <img src="card-images/amex.png" alt="American Express" class="logo amex-logo">
+                    </div>
+                    <div class="card-number" id="card-number-display">XXXX XXXX XXXX XXXX</div>
+                    <div class="card-holder-info">
+                        <div class="card-holder-name" id="card-holder-name-display">NOMBRE TITULAR</div>
+                        <div class="card-expiry-date">
+                            <span id="expiry-date-display">MM/YY</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card back">
+                    <div class="magnetic-strip"></div>
+                    <div class="cvv-section">
+                        <div class="cvv-label">CVV</div>
+                        <div class="cvv-value" id="cvv-display"></div>
+                    </div>
+                </div>
+            </div>
+
+            <form id="payment-form" class="payment-form">
+                <div class="form-group">
+                    <label for="card-number">Número de tarjeta</label>
+                    <input type="text" id="card-number" name="card-number" maxlength="19" required>
+                </div>
+                <div class="form-group">
+                    <label for="card-holder-name">Nombre del titular</label>
+                    <input type="text" id="card-holder-name" name="card-holder-name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group expiry-group">
+                        <label for="expiry-date">Fecha de vencimiento</label>
+                        <input type="text" id="expiry-date" name="expiry-date" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div class="form-group cvv-group">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" name="cvv" maxlength="4" required>
+                    </div>
+                </div>
+                <button type="submit" class="submit-button">Pagar</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+       // Obtener referencias a los elementos del DOM
+const cartButton = document.getElementById('cart-button');
+const cartDropdown = document.getElementById('cart-dropdown');
+const cartItemsContainer = document.getElementById('cart-items');
+const cartTotalElement = document.getElementById('cart-total');
+const cartCountElement = document.getElementById('cart-count');
+const buyButtons = document.querySelectorAll('.buy-button');
+const checkoutButton = document.getElementById('checkout-button');
+const paymentModal = document.getElementById('payment-modal');
+const closeModalButton = document.getElementById('close-modal-button');
+
+// Referencias a los elementos del formulario de pago
+const cardNumberInput = document.getElementById('card-number');
+const cardHolderInput = document.getElementById('card-holder-name');
+const expiryDateInput = document.getElementById('expiry-date');
+const cvvInput = document.getElementById('cvv');
+const paymentForm = document.getElementById('payment-form');
+
+const cardNumberDisplay = document.getElementById('card-number-display');
+const cardHolderDisplay = document.getElementById('card-holder-name-display');
+const expiryDateDisplay = document.getElementById('expiry-date-display');
+const cvvDisplay = document.getElementById('cvv-display');
+const cardLogos = document.querySelectorAll('.card-logos .logo');
+
+// Estado del carrito de compra
+let cart = [];
+
+// Función para renderizar el contenido del carrito
+function renderCart() {
+    cartItemsContainer.innerHTML = '';
+    let total = 0;
+    let totalItems = 0;
+
+    if (cart.length === 0) {
+        cartItemsContainer.innerHTML = '<p class="text-gray-500 text-sm">Tu carrito está vacío.</p>';
+        cartTotalElement.innerHTML = '<strong>Total: 0 €</strong>';
+        cartCountElement.classList.add('hidden');
+        return;
+    }
+
+    cart.forEach(item => {
+        const cartItemDiv = document.createElement('div');
+        cartItemDiv.classList.add('cart-item');
+        
+        cartItemDiv.innerHTML = `
+            <span class="item-name font-semibold">${item.name}</span>
+            <span class="item-quantity text-gray-500">(${item.quantity})</span>
+            <span class="item-price text-gray-600">${(item.price * item.quantity).toFixed(2)} €</span>
+            <span class="remove-item-button cursor-pointer" data-name="${item.name}">&times;</span>
+        `;
+        
+        cartItemsContainer.appendChild(cartItemDiv);
+        
+        total += item.price * item.quantity;
+        totalItems += item.quantity;
+    });
+
+    document.querySelectorAll('.remove-item-button').forEach(button => {
+        button.addEventListener('click', (event) => {
+            const itemName = event.currentTarget.dataset.name;
+            removeItemFromCart(itemName);
+        });
+    });
+
+    cartTotalElement.innerHTML = `<strong>Total: ${total.toFixed(2)} €</strong>`;
+    cartCountElement.textContent = totalItems;
+    cartCountElement.classList.remove('hidden');
+}
+
+// Función para eliminar un producto del carrito
+function removeItemFromCart(itemName) {
+    const itemIndex = cart.findIndex(item => item.name === itemName);
+
+    if (itemIndex > -1) {
+        if (cart[itemIndex].quantity > 1) {
+            cart[itemIndex].quantity -= 1;
+        } else {
+            cart.splice(itemIndex, 1);
+        }
+    }
+    renderCart();
+}
+
+// Agregar un Event Listener a cada botón de compra
+buyButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const productInfo = JSON.parse(button.dataset.info);
+        
+        const existingItem = cart.find(item => item.name === productInfo.name);
+        
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({
+                name: productInfo.name,
+                price: productInfo.price,
+                quantity: 1
+            });
+        }
+        
+        renderCart();
+    });
+});
+
+// Toggle del carrito
+cartButton.addEventListener('click', (event) => {
+    event.stopPropagation();
+    cartDropdown.classList.toggle('hidden');
+});
+
+// Cierra el carrito cuando se hace clic fuera de él
+document.addEventListener('click', (event) => {
+    if (!cartDropdown.contains(event.target) && !cartButton.contains(event.target)) {
+        cartDropdown.classList.add('hidden');
+    }
+});
+
+// --- Lógica del Modal y del Formulario de Pago ---
+
+// Abrir el modal al hacer clic en el botón "Comprar" del carrito
+checkoutButton.addEventListener('click', () => {
+    if (cart.length > 0) {
+        paymentModal.classList.remove('hidden');
+        cartDropdown.classList.add('hidden'); // Ocultar el carrito al abrir el modal
+    } else {
+        alert('Tu carrito está vacío. Por favor, añade un producto para continuar.');
+    }
+});
+
+// Cerrar el modal al hacer clic en el botón de cerrar
+closeModalButton.addEventListener('click', () => {
+    paymentModal.classList.add('hidden');
+});
+
+// Cerrar el modal al hacer clic en el fondo gris
+paymentModal.addEventListener('click', (event) => {
+    if (event.target === paymentModal) {
+        paymentModal.classList.add('hidden');
+    }
+});
+
+// Lógica para mostrar la información en la tarjeta virtual
+cardNumberInput.addEventListener('input', (e) => {
+    let value = e.target.value.replace(/\s/g, '');
+    const formattedValue = value.match(/.{1,4}/g)?.join(' ') || '';
+    e.target.value = formattedValue;
+    const displayValue = formattedValue.padEnd(19, 'X');
+    cardNumberDisplay.textContent = displayValue;
+
+    cardLogos.forEach(logo => logo.style.display = 'none');
+    if (value.startsWith('4')) { // Visa
+        document.querySelector('.visa-logo').style.display = 'block';
+    } else if (value.startsWith('5')) { // Mastercard
+        document.querySelector('.mastercard-logo').style.display = 'block';
+    } else if (value.startsWith('34') || value.startsWith('37')) { // Amex
+        document.querySelector('.amex-logo').style.display = 'block';
+    }
+});
+
+cardHolderInput.addEventListener('input', (e) => {
+    cardHolderDisplay.textContent = e.target.value.toUpperCase() || 'NOMBRE TITULAR';
+});
+
+expiryDateInput.addEventListener('input', (e) => {
+    let value = e.target.value.replace(/\D/g, '');
+    if (value.length > 2) {
+        value = value.slice(0, 2) + '/' + value.slice(2, 4);
+    }
+    e.target.value = value;
+    expiryDateDisplay.textContent = e.target.value || 'MM/YY';
+});
+
+cvvInput.addEventListener('input', (e) => {
+    cvvDisplay.textContent = e.target.value;
+});
+
+// Manejar el envío del formulario de pago
+paymentForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('¡Pago procesado con éxito! Gracias por tu compra.');
+    // Aquí puedes agregar la lógica para limpiar el carrito después de la compra
+    cart = [];
+    renderCart();
+    paymentModal.classList.add('hidden');
+});
+    </script>
+</body>
+</html>
