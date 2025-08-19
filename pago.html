@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método de Pago</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="payment-container">
+        <div class="card-display">
+            <div class="card front">
+                <div class="card-chip"></div>
+                <div class="card-logos">
+                    <img src="card-images/visa.png" alt="Visa" class="logo visa-logo">
+                    <img src="card-images/mastercard.png" alt="Mastercard" class="logo mastercard-logo">
+                    <img src="card-images/amex.png" alt="American Express" class="logo amex-logo">
+                </div>
+                <div class="card-number" id="card-number-display">XXXX XXXX XXXX XXXX</div>
+                <div class="card-holder-info">
+                    <div class="card-holder-name" id="card-holder-name-display">NOMBRE TITULAR</div>
+                    <div class="card-expiry-date">
+                        <span id="expiry-date-display">MM/YY</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card back">
+                <div class="magnetic-strip"></div>
+                <div class="cvv-section">
+                    <div class="cvv-label">CVV</div>
+                    <div class="cvv-value" id="cvv-display"></div>
+                </div>
+            </div>
+        </div>
+
+        <form id="payment-form" class="payment-form">
+            <div class="form-group">
+                <label for="card-number">Número de tarjeta</label>
+                <input type="text" id="card-number" name="card-number" maxlength="19" required>
+            </div>
+            <div class="form-group">
+                <label for="card-holder-name">Nombre del titular</label>
+                <input type="text" id="card-holder-name" name="card-holder-name" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group expiry-group">
+                    <label for="expiry-date">Fecha de vencimiento</label>
+                    <input type="text" id="expiry-date" name="expiry-date" placeholder="MM/YY" maxlength="5" required>
+                </div>
+                <div class="form-group cvv-group">
+                    <label for="cvv">CVV</label>
+                    <input type="text" id="cvv" name="cvv" maxlength="4" required>
+                </div>
+            </div>
+            <button type="submit" class="submit-button">Pagar</button>
+        </form>
+    </div>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+    const cardNumberInput = document.getElementById('card-number');
+    const cardHolderInput = document.getElementById('card-holder-name');
+    const expiryDateInput = document.getElementById('expiry-date');
+    const cvvInput = document.getElementById('cvv');
+    const form = document.getElementById('payment-form');
+
+    const cardNumberDisplay = document.getElementById('card-number-display');
+    const cardHolderDisplay = document.getElementById('card-holder-name-display');
+    const expiryDateDisplay = document.getElementById('expiry-date-display');
+    const cvvDisplay = document.getElementById('cvv-display');
+
+    const cardLogos = document.querySelectorAll('.card-logos .logo');
+
+    // Muestra el número de tarjeta en tiempo real y detecta el tipo de tarjeta
+    cardNumberInput.addEventListener('input', (e) => {
+        let value = e.target.value.replace(/\s/g, ''); // Elimina espacios
+        const formattedValue = value.match(/.{1,4}/g)?.join(' ') || '';
+        e.target.value = formattedValue;
+
+        const displayValue = formattedValue.padEnd(19, 'X');
+        cardNumberDisplay.textContent = displayValue;
+
+        // Detectar tipo de tarjeta (ejemplo básico)
+        cardLogos.forEach(logo => logo.style.display = 'none');
+        if (value.startsWith('4')) { // Visa
+            document.querySelector('.visa-logo').style.display = 'block';
+        } else if (value.startsWith('5')) { // Mastercard
+            document.querySelector('.mastercard-logo').style.display = 'block';
+        } else if (value.startsWith('34') || value.startsWith('37')) { // Amex
+            document.querySelector('.amex-logo').style.display = 'block';
+        }
+    });
+
+    // Muestra el nombre del titular
+    cardHolderInput.addEventListener('input', (e) => {
+        cardHolderDisplay.textContent = e.target.value.toUpperCase() || 'NOMBRE TITULAR';
+    });
+
+    // Muestra la fecha de vencimiento y añade la barra diagonal
+    expiryDateInput.addEventListener('input', (e) => {
+        let value = e.target.value.replace(/\D/g, ''); // Solo números
+        if (value.length > 2) {
+            value = value.slice(0, 2) + '/' + value.slice(2, 4);
+        }
+        e.target.value = value;
+        expiryDateDisplay.textContent = e.target.value || 'MM/YY';
+    });
+
+    // Muestra el CVV
+    cvvInput.addEventListener('input', (e) => {
+        cvvDisplay.textContent = e.target.value;
+    });
+
+    // Maneja el envío del formulario
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Formulario enviado (simulado)');
+        // Aquí iría la lógica para enviar la información a una pasarela de pago real (Stripe, PayPal, etc.)
+    });
+});
+        
+
+    </script>
+</body>
+</html>

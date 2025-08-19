@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novedades - STEP</title>
+    <!-- Enlaza la fuente Inter de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Enlaza el archivo de estilos de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Enlaza el archivo de estilos CSS personalizado -->
+    <link rel="stylesheet" href="novedades.css">
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <header class="bg-white sticky top-0 z-50 shadow-sm">
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+        <a href="index.html" class="font-bold text-2xl text-gray-900">STEP</a>
+        
+        <nav class="hidden md:flex flex-grow justify-center gap-8 text-sm font-semibold">
+            <a href="hombres.html" class="text-gray-800 hover:text-gray-600 transition-colors">Hombre</a>
+            <a href="mujeres.html" class="text-gray-800 hover:text-gray-600 transition-colors">Mujer</a>
+            <a href="novedades.html" class="text-gray-800 hover:text-gray-600 transition-colors">Novedades</a>
+            <a href="ofertas.html" class="text-gray-800 hover:text-gray-600 transition-colors">Ofertas</a>
+        </nav>
+
+        <div class="flex items-center space-x-4">
+            <button class="text-gray-600 hover:text-gray-800 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </button>
+            
+            <!-- Aquí está el enlace de inicio de sesión -->
+            <a href="login.html" class="text-gray-600 hover:text-gray-800 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+            </a>
+
+            <button class="text-gray-600 hover:text-gray-800 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.182 1.701.707 1.701H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+            </button>
+
+            <button class="md:hidden text-gray-600 hover:text-gray-800 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+    <main class="container mx-auto px-4 py-12">
+        <h1 class="text-4xl font-bold text-center mb-10 text-white">Últimas Novedades</h1>
+        
+        <section class="modern-section">
+            <h2 class="section-title">En Video</h2>
+            <div class="video-grid">
+                <div class="video-container">
+                    <!-- Para usar tu propio video, simplemente sube el archivo 'your-video-file.mp4' a la misma carpeta que tu archivo HTML. -->
+                    <video class="video" controls autoplay muted loop>
+                        <source src="video1.mp4" type="video/mp4">
+                        Tu navegador no soporta la etiqueta de video.
+                    </video>
+                    <div class="video-info">
+                        <h3 class="font-semibold text-lg">Prada | A Future in a Moment</h3>
+                        <p class="text-sm text-gray-400">Una mirada a la nueva colección futurista de Prada.</p>
+                    </div>
+                </div>
+                <div class="video-container">
+                    <!-- Para el segundo video, usa un enlace similar. -->
+                    <video class="video" controls autoplay muted loop>
+                        <source src="video2.mp4" type="video/mp4">
+                        Tu navegador no soporta la etiqueta de video.
+                    </video>
+                    <div class="video-info">
+                        <h3 class="font-semibold text-lg">Zapatillas de Alto Rendimiento</h3>
+                        <p class="text-sm text-gray-400">Diseñadas con la última tecnología para maximizar tu rendimiento deportivo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="modern-section">
+            <h2 class="section-title">En Audio</h2>
+            <div class="audio-list">
+                <div class="audio-card">
+                    <audio controls class="audio-player">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                        Tu navegador no soporta la etiqueta de audio.
+                    </audio>
+                    <p class="audio-description">Entrevista exclusiva con el diseñador principal de la nueva línea de zapatillas deportivas.</p>
+                </div>
+                <div class="audio-card">
+                    <audio controls class="audio-player">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+                        Tu navegador no soporta la etiqueta de audio.
+                    </audio>
+                    <p class="audio-description">Podcast sobre las tendencias de moda de calzado para este año.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Enlaza el archivo de script JS -->
+    <script src="script.js"></script>
+</body>
+</html>

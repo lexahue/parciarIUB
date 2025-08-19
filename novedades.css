@@ -1,0 +1,103 @@
+/* Importa la fuente Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Reset y estilos generales */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0d1117; /* Fondo oscuro */
+    color: #c9d1d9; /* Texto claro */
+    line-height: 1.6;
+}
+
+/* Estilos de la sección principal */
+.modern-section {
+    background-color: #161b22; /* Un gris oscuro para las tarjetas de sección */
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    padding: 3rem;
+    margin-bottom: 2rem;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.modern-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: #58a6ff; /* Color de acento azul */
+    text-align: center;
+}
+
+/* Videos */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    background-color: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.video-container:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+}
+
+.video {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.video-info {
+    padding: 1rem;
+    background-color: #1a202c;
+    text-align: center;
+}
+
+/* Audio */
+.audio-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.audio-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+    background-color: #1a202c;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
+}
+
+.audio-card:hover {
+    transform: translateY(-5px);
+    background-color: #2d3748;
+}
+
+.audio-player {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.audio-description {
+    font-size: 0.875rem;
+    color: #94a3b8;
+    text-align: center;
+}

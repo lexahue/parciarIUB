@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertas - STEP</title>
+    <!-- Enlaza la fuente Inter de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Enlaza el archivo de estilos de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Enlaza el archivo de estilos CSS personalizado -->
+    <link rel="stylesheet" href="ofertas.css">
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <header class="bg-white sticky top-0 z-50 shadow-sm">
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+        <a href="index.html" class="font-bold text-2xl text-gray-900">STEP</a>
+        
+        <nav class="hidden md:flex flex-grow justify-center gap-8 text-sm font-semibold">
+            <a href="hombres.html" class="text-gray-800 hover:text-gray-600 transition-colors">Hombre</a>
+            <a href="mujeres.html" class="text-gray-800 hover:text-gray-600 transition-colors">Mujer</a>
+            <a href="novedades.html" class="text-gray-800 hover:text-gray-600 transition-colors">Novedades</a>
+            <a href="ofertas.html" class="text-gray-800 hover:text-gray-600 transition-colors">Ofertas</a>
+        </nav>
+
+        <div class="flex items-center space-x-4">
+            <button class="text-gray-600 hover:text-gray-800 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </button>
+            
+            <!-- Aquí está el enlace de inicio de sesión -->
+            <a href="login.html" class="text-gray-600 hover:text-gray-800 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+            </a>
+
+            <button class="text-gray-600 hover:text-gray-800 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.182 1.701.707 1.701H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+            </button>
+
+            <button class="md:hidden text-gray-600 hover:text-gray-800 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+    <main class="container mx-auto px-4 py-12">
+        <h1 class="text-4xl font-bold text-center mb-10 text-white">🔥 Ofertas Especiales</h1>
+        
+        <section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            <!-- Ejemplo de tarjeta de oferta -->
+            <div class="bg-gray-800 p-6 rounded-lg shadow-xl flex flex-col items-center text-center relative">
+                <span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full absolute top-2 right-2">-30%</span>
+                <img src="https://i.pinimg.com/1200x/80/19/23/8019230d4cbcdec3e809b2d312ed3e34.jpg" alt="Zapatilla deportiva en oferta" class="w-full h-64 object-cover rounded-lg mb-4">
+                <h3 class="font-semibold text-lg text-white">Zapatilla Deportiva X</h3>
+                <p class="text-sm text-gray-400">Perfecta para correr o para el día a día.</p>
+                <div class="mt-4 text-center">
+                    <span class="text-lg font-bold text-red-400">45 €</span>
+                    <span class="text-sm text-gray-500 line-through ml-2">65 €</span>
+                </div>
+                <button class="buy-button mt-4 bg-gray-700 text-white py-2 px-4 rounded-full hover:bg-gray-600 transition-colors" data-name="Zapatilla Deportiva X" data-price="45">Añadir al carrito</button>
+            </div>
+            
+            <!-- Repetir tarjeta para más ofertas -->
+            <div class="bg-gray-800 p-6 rounded-lg shadow-xl flex flex-col items-center text-center relative">
+                <span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full absolute top-2 right-2">-50%</span>
+                <img src="https://i.pinimg.com/736x/0e/f1/13/0ef113de4b877881bd328ee17f51f640.jpg" alt="Zapatilla casual en oferta" class="w-full h-64 object-cover rounded-lg mb-4">
+                <h3 class="font-semibold text-lg text-white">Zapatilla Casual B</h3>
+                <p class="text-sm text-gray-400">Diseño clásico con un descuento increíble.</p>
+                <div class="mt-4 text-center">
+                    <span class="text-lg font-bold text-red-400">30 €</span>
+                    <span class="text-sm text-gray-500 line-through ml-2">60 €</span>
+                </div>
+                <button class="buy-button mt-4 bg-gray-700 text-white py-2 px-4 rounded-full hover:bg-gray-600 transition-colors" data-name="Zapatilla Casual B" data-price="30">Añadir al carrito</button>
+            </div>
+
+            <!-- Nueva tarjeta de oferta añadida aquí -->
+            <div class="bg-gray-800 p-6 rounded-lg shadow-xl flex flex-col items-center text-center relative">
+                <span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full absolute top-2 right-2">-40%</span>
+                <img src="https://i.pinimg.com/736x/ee/d5/88/eed588824d89dbd0910f337c5cf164b8.jpg" alt="Zapatilla especial en oferta" class="w-full h-64 object-cover rounded-lg mb-4">
+                <h3 class="font-semibold text-lg text-white">Zapatilla de Senderismo</h3>
+                <p class="text-sm text-gray-400">Confort y durabilidad para tus aventuras.</p>
+                <div class="mt-4 text-center">
+                    <span class="text-lg font-bold text-red-400">55 €</span>
+                    <span class="text-sm text-gray-500 line-through ml-2">90 €</span>
+                </div>
+                <button class="buy-button mt-4 bg-gray-700 text-white py-2 px-4 rounded-full hover:bg-gray-600 transition-colors" data-name="Zapatilla de Senderismo" data-price="55">Añadir al carrito</button>
+            </div>
+            <!-- Fin de la nueva tarjeta -->
+            
+            <!-- Otra nueva tarjeta de oferta añadida aquí para completar el diseño -->
+            <div class="bg-gray-800 p-6 rounded-lg shadow-xl flex flex-col items-center text-center relative">
+                <span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full absolute top-2 right-2">-25%</span>
+                <img src="https://i.pinimg.com/736x/2b/69/ee/2b69ee13564a30e834e92eded93c205f.jpg" alt="Zapatilla de verano en oferta" class="w-full h-64 object-cover rounded-lg mb-4">
+                <h3 class="font-semibold text-lg text-white">Zapatilla de Lona</h3>
+                <p class="text-sm text-gray-400">Ideal para el verano. Ligera y cómoda.</p>
+                <div class="mt-4 text-center">
+                    <span class="text-lg font-bold text-red-400">38 €</span>
+                    <span class="text-sm text-gray-500 line-through ml-2">50 €</span>
+                </div>
+                <button class="buy-button mt-4 bg-gray-700 text-white py-2 px-4 rounded-full hover:bg-gray-600 transition-colors" data-name="Zapatilla de Lona" data-price="38">Añadir al carrito</button>
+            </div>
+            <!-- Fin de la tarjeta adicional -->
+
+        </section>
+        
+        <section class="mt-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-white">Galería de Ofertas</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="rounded-lg overflow-hidden relative group">
+                    <img src="https://i.pinimg.com/736x/65/69/c8/6569c890cc7ef1650c8f37489af590f4.jpg" alt="Imagen de oferta 1" class="w-full h-auto transform transition-transform group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <p class="text-white text-lg font-bold">¡Unidades limitadas!</p>
+                    </div>
+                </div>
+                <div class="rounded-lg overflow-hidden relative group">
+                    <img src="https://i.pinimg.com/736x/94/55/37/945537dd3fa9a8f4723616fdb0068639.jpg" alt="Imagen de oferta 2" class="w-full h-auto transform transition-transform group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <p class="text-white text-lg font-bold">¡Liquidación!</p>
+                    </div>
+                </div>
+                <div class="rounded-lg overflow-hidden relative group">
+                    <img src="https://i.pinimg.com/736x/36/93/d2/3693d2b921c2e06c0ecffb626c75cc37.jpg" alt="Imagen de oferta 3" class="w-full h-auto transform transition-transform group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <p class="text-white text-lg font-bold">Últimas tallas</p>
+                    </div>
+                </div>
+                <div class="rounded-lg overflow-hidden relative group">
+                    <img src="https://i.pinimg.com/736x/92/4c/94/924c94fcec06e250dd7b904ec09cb48d.jpg" alt="Imagen de oferta 4" class="w-full h-auto transform transition-transform group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <p class="text-white text-lg font-bold">Envío gratis</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Enlaza el archivo de script JS para el carrito -->
+    <script type="module">
+        // A simple shopping cart logic
+// Lógica simple para un carrito de compras
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    // Get all necessary DOM elements
+    // Obtener todos los elementos del DOM necesarios
+    const cartButton = document.getElementById('cart-button');
+    const cartDropdown = document.getElementById('cart-dropdown');
+    const cartCount = document.getElementById('cart-count');
+    const cartItemsContainer = document.getElementById('cart-items');
+    const cartTotalElement = document.getElementById('cart-total');
+    const buyButtons = document.querySelectorAll('.buy-button');
+
+    // Shopping cart array to store products
+    // Array del carrito para almacenar los productos
+    const cart = [];
+
+    // Toggle cart dropdown visibility
+    // Alternar la visibilidad del menú del carrito
+    cartButton.addEventListener('click', () => {
+        cartDropdown.classList.toggle('hidden');
+    });
+
+    // Close cart dropdown if user clicks outside of it
+    // Cerrar el menú del carrito si el usuario hace clic fuera de él
+    document.addEventListener('click', (event) => {
+        if (!cartButton.contains(event.target) && !cartDropdown.contains(event.target)) {
+            cartDropdown.classList.add('hidden');
+        }
+    });
+
+    // Add product to cart when a buy button is clicked
+    // Añadir producto al carrito cuando se hace clic en un botón de compra
+    buyButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const productName = button.dataset.name;
+            const productPrice = parseFloat(button.dataset.price);
+
+            // Check if the price is a valid number
+            // Verificar si el precio es un número válido
+            if (isNaN(productPrice)) {
+                console.error("Invalid product price: " + button.dataset.price);
+                return;
+            }
+
+            // Find if the product is already in the cart
+            // Buscar si el producto ya está en el carrito
+            const existingProduct = cart.find(item => item.name === productName);
+
+            if (existingProduct) {
+                // If it exists, increment the quantity
+                // Si existe, incrementar la cantidad
+                existingProduct.quantity++;
+            } else {
+                // If not, add a new product to the cart
+                // Si no, añadir un nuevo producto al carrito
+                cart.push({
+                    name: productName,
+                    price: productPrice,
+                    quantity: 1
+                });
+            }
+
+            // Update the shopping cart UI
+            // Actualizar la interfaz de usuario del carrito
+            updateCartUI();
+        });
+    });
+
+    // Function to update the cart's UI
+    // Función para actualizar la interfaz de usuario del carrito
+    function updateCartUI() {
+        // Clear previous content
+        // Limpiar el contenido anterior
+        cartItemsContainer.innerHTML = '';
+        let total = 0;
+        let itemCount = 0;
+
+        // Populate the cart dropdown with items
+        // Rellenar el menú del carrito con los artículos
+        if (cart.length === 0) {
+            cartItemsContainer.innerHTML = '<p class="text-gray-400 text-sm">Tu carrito está vacío.</p>';
+        } else {
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                itemCount += item.quantity;
+
+                const cartItemElement = document.createElement('div');
+                cartItemElement.classList.add('flex', 'justify-between', 'items-center', 'py-2', 'border-b', 'border-gray-700');
+                cartItemElement.innerHTML = `
+                    <p class="text-sm">${item.name} (${item.quantity})</p>
+                    <p class="text-sm font-bold">${itemTotal.toFixed(2)} €</p>
+                `;
+                cartItemsContainer.appendChild(cartItemElement);
+            });
+        }
+
+        // Update total price and item count
+        // Actualizar el precio total y el recuento de artículos
+        cartTotalElement.querySelector('strong').textContent = `Total: ${total.toFixed(2)} €`;
+        cartCount.textContent = itemCount;
+
+        // Show or hide the cart count badge
+        // Mostrar u ocultar la insignia de recuento del carrito
+        if (itemCount > 0) {
+            cartCount.classList.remove('hidden');
+        } else {
+            cartCount.classList.add('hidden');
+        }
+    }
+});
+
+    </script>
+</body>
+</html>
